@@ -1,0 +1,223 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────── Design tokens ───────── */
+:root {
+  --kv-bg: #f6f8fb;
+  --kv-bg2: #eef2f7;
+  --kv-card: #ffffff;
+  --kv-card2: #f8fafc;
+  --kv-border: #e2e8f0;
+  --kv-text: #0f1e36;
+  --kv-muted: #52627a;
+  --kv-faint: #7b8aa0;
+  --kv-accent: #0d9488;
+  --kv-accent2: #2563eb;
+  --kv-ok: #059669;
+  --kv-warn: #b45309;
+  --kv-err: #e11d48;
+  --kv-grid: rgba(15, 30, 54, 0.05);
+  --kv-shadow: 0 1px 2px rgba(15, 30, 54, 0.04), 0 4px 16px rgba(15, 30, 54, 0.06);
+  --kv-glow: 0 0 0 1px rgba(13, 148, 136, 0.35), 0 0 18px rgba(13, 148, 136, 0.18);
+  color-scheme: light;
+}
+
+.dark {
+  --kv-bg: #080d16;
+  --kv-bg2: #101826;
+  --kv-card: #151e2d;
+  --kv-card2: #1a2436;
+  --kv-border: #243047;
+  --kv-text: #e6edf7;
+  --kv-muted: #94a3b8;
+  --kv-faint: #6b7a92;
+  --kv-accent: #22d3ee;
+  --kv-accent2: #a78bfa;
+  --kv-ok: #34d399;
+  --kv-warn: #fbbf24;
+  --kv-err: #fb7185;
+  --kv-grid: rgba(148, 163, 184, 0.06);
+  --kv-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --kv-glow: 0 0 0 1px rgba(34, 211, 238, 0.45), 0 0 22px rgba(34, 211, 238, 0.22);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--kv-bg);
+  --color-bg2: var(--kv-bg2);
+  --color-card: var(--kv-card);
+  --color-card2: var(--kv-card2);
+  --color-line: var(--kv-border);
+  --color-fg: var(--kv-text);
+  --color-muted: var(--kv-muted);
+  --color-faint: var(--kv-faint);
+  --color-accent: var(--kv-accent);
+  --color-accent2: var(--kv-accent2);
+  --color-ok: var(--kv-ok);
+  --color-warn: var(--kv-warn);
+  --color-err: var(--kv-err);
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  --shadow-card: var(--kv-shadow);
+  --shadow-glow: var(--kv-glow);
+}
+
+/* ───────── Base ───────── */
+html {
+  font-size: 15px;
+  background: var(--kv-bg);
+}
+html.present {
+  font-size: 19px;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--kv-bg);
+  color: var(--kv-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+* {
+  border-color: var(--kv-border);
+}
+::selection {
+  background: color-mix(in srgb, var(--kv-accent) 30%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--kv-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.theme-transition, .theme-transition * {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.25s ease, fill 0.35s ease !important;
+}
+
+/* scrollbar */
+* { scrollbar-width: thin; scrollbar-color: var(--kv-border) transparent; }
+
+/* ───────── Components ───────── */
+@layer components {
+  .card {
+    @apply min-w-0 rounded-2xl border border-line bg-card shadow-card;
+  }
+  .card-pad {
+    @apply p-5;
+  }
+  .btn,
+  .btn-primary,
+  .btn-ghost,
+  .btn-subtle,
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 select-none;
+  }
+  .btn-primary {
+    @apply bg-accent text-[#04121a] hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply border border-line bg-card text-fg hover:bg-card2;
+  }
+  .btn-subtle {
+    @apply text-muted hover:bg-card2 hover:text-fg;
+  }
+  .btn-danger {
+    @apply border border-err/40 text-err hover:bg-err/10;
+  }
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-xl text-muted transition-colors hover:bg-card2 hover:text-fg disabled:opacity-40;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-xs font-medium text-muted;
+  }
+  .kicker {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-faint;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-bg2 px-2.5 py-1.5 text-sm text-fg outline-none transition-colors placeholder:text-faint focus:border-accent;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium text-muted;
+  }
+  .mono {
+    @apply font-mono;
+  }
+  .tab {
+    @apply rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition-colors hover:text-fg;
+  }
+  .tab-active {
+    @apply bg-card2 text-fg shadow-card;
+  }
+  .grid-bg {
+    background-image: linear-gradient(var(--kv-grid) 1px, transparent 1px), linear-gradient(90deg, var(--kv-grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .prose-kv p {
+    @apply my-2 leading-relaxed text-fg/90;
+  }
+  .prose-kv ul {
+    @apply my-2 list-disc space-y-1 pl-5;
+  }
+  .table-kv {
+    @apply w-full border-collapse text-sm;
+  }
+  .table-kv th {
+    @apply border-b border-line px-2.5 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+  .table-kv td {
+    @apply border-b border-line/60 px-2.5 py-1.5;
+  }
+}
+
+.kv-active-line {
+  background: color-mix(in srgb, var(--kv-accent) 18%, transparent);
+  border-left: 3px solid var(--kv-accent);
+}
+
+@keyframes kv-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--kv-ok);
+  box-shadow: 0 0 8px var(--kv-ok);
+  animation: kv-pulse 2s ease-in-out infinite;
+}
+@keyframes kv-dash {
+  to { stroke-dashoffset: -20; }
+}
+.flow-line {
+  stroke-dasharray: 5 5;
+  animation: kv-dash 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media print {
+  aside, header, .no-print { display: none !important; }
+}
